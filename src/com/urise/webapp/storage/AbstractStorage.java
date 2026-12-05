@@ -3,8 +3,7 @@ package com.urise.webapp.storage;
 import com.urise.webapp.exception.ExistStorageException;
 import com.urise.webapp.exception.NotExistStorageException;
 import com.urise.webapp.model.Resume;
-import java.util.ArrayList;
-import java.util.Arrays;
+
 import java.util.Comparator;
 import java.util.List;
 import java.util.logging.Logger;
@@ -18,7 +17,7 @@ public abstract class AbstractStorage<SK> implements Storage {
 
     protected abstract Resume doGet(SK searchKey);
 
-    protected abstract Resume[] doGetAllSorted();
+    protected abstract List<Resume> doGetAll();
 
     protected abstract void doSave(Resume resume, SK searchKey);
 
@@ -45,10 +44,9 @@ public abstract class AbstractStorage<SK> implements Storage {
     @Override
     public List<Resume> getAllSorted() {
         LOGGER.info("GetAllSorted:");
-        Resume[] resumes = doGetAllSorted();
-        List<Resume> list = new ArrayList<>(Arrays.asList(resumes));
-        list.sort(COMPARATOR);
-        return list;
+        List<Resume> resumes = doGetAll();
+        resumes.sort(COMPARATOR);
+        return resumes;
     }
 
     @Override

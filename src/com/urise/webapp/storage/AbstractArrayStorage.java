@@ -3,6 +3,9 @@ package com.urise.webapp.storage;
 import com.urise.webapp.exception.StorageException;
 import com.urise.webapp.model.Resume;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 public abstract class AbstractArrayStorage extends AbstractStorage {
     protected static final int STORAGE_LIMIT = 10_000;
@@ -20,8 +23,10 @@ public abstract class AbstractArrayStorage extends AbstractStorage {
     }
 
     @Override
-    protected Resume[] doGetAllSorted() {
-        return Arrays.copyOf(storage, size);
+    protected List<Resume> doGetAll() {
+        return Arrays.stream(storage)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toList());
     }
 
     @Override

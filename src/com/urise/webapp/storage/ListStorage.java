@@ -15,8 +15,8 @@ public class ListStorage extends AbstractStorage<Integer> {
     }
 
     @Override
-    protected Resume[] doGetAllSorted() {
-         return storage.stream().toArray(Resume[]::new);
+    protected List<Resume> doGetAll() {
+         return new ArrayList<>(storage);
     }
 
     @Override
