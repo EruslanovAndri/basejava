@@ -21,7 +21,7 @@ public class SortedArrayStorage extends AbstractArrayStorage {
     }
 
     @Override
-    protected Object findSearchKey(String uuid) {
+    protected Integer findSearchKey(String uuid) {
         Resume searchResume = new Resume(uuid, uuid);
         return Arrays.binarySearch(storage, 0, size, searchResume, RESUME_COMPARATOR);
     }

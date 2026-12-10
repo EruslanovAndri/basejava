@@ -42,7 +42,7 @@ public class MapResumeStorage extends AbstractStorage<Resume> {
 
     @Override
     protected void doUpdate(Resume resume, Resume searchKey) {
-        storage.replace((Resume) searchKey, resume);
+        storage.replace(searchKey, resume);
     }
 
     @Override
