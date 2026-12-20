@@ -1,6 +1,7 @@
 package com.urise.webapp.util;
 
 import com.urise.webapp.model.*;
+
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -108,14 +109,8 @@ public class ConsoleFormatter {
             return type.getTitle() + ": - ";
         }
         switch (type) {
-            case PHONE -> {
+            case PHONE, SKYPE, EMAIL -> {
                 return type.getTitle() + ": " + hyperlink(value, "tel:" + value);
-            }
-            case SKYPE -> {
-                return type.getTitle() + ": " + hyperlink(value, "skype:" + value);
-            }
-            case EMAIL -> {
-                return type.getTitle() + ": " + hyperlink(value, "mailto:" + value);
             }
             default -> {
                 return type.getTitle() + ": " + value;
