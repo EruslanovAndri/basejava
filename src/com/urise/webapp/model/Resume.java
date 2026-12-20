@@ -84,56 +84,8 @@ public class Resume {
         return result;
     }
 
-
     @Override
     public String toString() {
         return "UUID: " + uuid + " " + "Name: " + fullName;
-    }
-
-
-    public void printAllContacts() {
-        for (Map.Entry<ContactType, String> entry : contacts.entrySet()) {
-            ContactType type = entry.getKey();
-            String value = entry.getValue();
-            System.out.println(type.getTitle() + ": " + value);
-        }
-    }
-
-
-    public void printAllSections() {
-        for (Map.Entry<SectionType, List<Section>> entry : sections.entrySet()) {
-            SectionType types = entry.getKey();
-            List<Section> sections = entry.getValue();
-            System.out.println(types.getTitle());
-            sections.forEach(section -> {
-                System.out.println(wrapText(section.toString(), 80));
-            });
-        }
-    }
-
-    private static String wrapText(String text, int maxWidth) {
-        if (text == null || text.isEmpty()) {
-            return "";
-        }
-
-        StringBuilder wrapper = new StringBuilder();
-        int currentLineLength = 0;
-
-        String[] words = text.split(" ");
-
-        for (String word : words) {
-            if (currentLineLength + word.length() > maxWidth && currentLineLength > 0) {
-                wrapper.append("\n");
-                wrapper.append("\t\t\t\t\t");
-                currentLineLength = 0;
-            }
-            if (currentLineLength > 0) {
-                wrapper.append(" ");
-                currentLineLength++;
-            }
-            wrapper.append(word);
-            currentLineLength += word.length();
-        }
-        return wrapper.toString();
     }
 }

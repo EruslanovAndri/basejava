@@ -1,7 +1,6 @@
 package com.urise.webapp.util;
 
 import com.urise.webapp.model.*;
-
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -54,7 +53,7 @@ public class ConsoleFormatter {
     public static String formatList(ListSection section) {
         StringBuilder stringBuilder = new StringBuilder();
         for (String item : section.getItems()) {
-            stringBuilder.append("* ").append(item).append(System.lineSeparator());
+            stringBuilder.append(" * ").append(wrapText(item, 80)).append(System.lineSeparator());
         }
         return stringBuilder.toString();
     }
@@ -63,7 +62,8 @@ public class ConsoleFormatter {
         Organization organization = section.getOrganizationName();
         StringBuilder stringBuilder = new StringBuilder();
 
-        stringBuilder.append("\t\t\t\t\t").append(hyperlink(organization.getName(), organization.getWebsite()))
+        stringBuilder.append("\t\t\t\t\t").append(hyperlink(organization.getName(),
+                        organization.getWebsite()))
                 .append(System.lineSeparator())
                 .append("\t\t\t\t\t").append(section.getPosition())
                 .append(System.lineSeparator())
@@ -73,7 +73,9 @@ public class ConsoleFormatter {
                 .append(System.lineSeparator());
 
         for (String responsibility : section.getResponsibilities()) {
-            stringBuilder.append("\t\t\t\t\t").append("* ").append(responsibility).append(System.lineSeparator());
+            stringBuilder.append("\t\t\t\t\t").append("* ")
+                    .append(responsibility)
+                    .append(System.lineSeparator());
         }
         return stringBuilder.toString();
     }
@@ -119,5 +121,30 @@ public class ConsoleFormatter {
                 return type.getTitle() + ": " + value;
             }
         }
+    }
+
+    private static String wrapText(String text, int maxWidth) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder wrapper = new StringBuilder();
+        int currentLineLength = 0;
+
+        String[] words = text.split(" ");
+
+        for (String word : words) {
+            if (currentLineLength + word.length() > maxWidth && currentLineLength > 0) {
+                wrapper.append("\n").append("   ");
+                currentLineLength = 0;
+            }
+            if (currentLineLength > 0) {
+                wrapper.append(" ");
+                currentLineLength++;
+            }
+            wrapper.append(word);
+            currentLineLength += word.length();
+        }
+        return wrapper.toString();
     }
 }
