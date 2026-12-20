@@ -1,0 +1,98 @@
+@startuml
+class Resume {
+-uuid: String
+-fullName: String
+-sections: Map<sectionType: SectionType, section: List<Section>>
+-contacts: Map<contactType: ContactType, contact: String>
++getUuid(): String
++getFullName(): String
++getContact(type: ContactType): String
++getContacts(): Map<ContactType, String>
++getSection(type: SectionType): Section
++getSections(): Map<SectionType, List<Section>>
++addContact(type: ContactType, contact: String): void
++addSection(type: SectionType, section: Section): void
++printAllContacts(): void
++printAllSections(): void
++updateContact(type: ContactType, contact: String): void
++updateSection(type: SectionType, newSection: List<Section>): void
++equals(o: Object): boolean
++hashCode(): int
++toString(): String
+}
+
+class TextSection {
+-content: String
++getContent(): String
++equals(o: Object): boolean
++hashCode(): int
++toString(): String
+}
+
+class ListSection {
+-items: List<String>
++getItems(): List<String>
++equals(o: Object): boolean
++hashCode(): int
++toString(): String
+}
+
+class BackgroundSection {
+-startDate: YearMonth
+-endDate: YearMonth
+-organizationName: Organization
+-position: String
+-responsibilities: List<String>
++getStartDate(): YearMonth
++getEndDate(): YearMonth
++getOrganizationName(): Organization
++getPosition(): String
++getResponsibilities(): List<String>
++equals(o: Object): boolean
++hashCode(): int
++toString(): String
+}
+
+class Organization {
+-name: String
+-website: String
++getName(): String
++setName(name: String): void
++getWebsite(): String
++setWebsite(website: String): void
++normalize(url: String): String
++equals(o: Object): boolean
++hashCode(): int
++toString(): String
+}
+
+enum SectionType {
+PERSONAL,
+OBJECTIVE,
+ACHIEVEMENTS,
+QUALIFICATIONS,
+EXPERIENCE,
+EDUCATION
+-title1: String
++getTitle(): String
+}
+
+enum ContactType {
+PHONE,
+SKYPE,
+EMAIL
+-title1: String
++getTitle(): String
+}
+
+interface Section {
+}
+
+Section <|.. TextSection : implements
+Section <|.. ListSection : implements
+Section <|.. BackgroundSection : implements
+BackgroundSection *-- Organization
+Resume *-- Section
+Resume <-- SectionType
+Resume <-- ContactType
+@enduml
