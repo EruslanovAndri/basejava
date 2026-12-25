@@ -2,56 +2,53 @@ package com.urise.webapp.storage;
 
 import com.urise.webapp.model.Resume;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class MapResumeStorage extends AbstractStorage<Resume> {
-    protected final Map<Resume, Resume> storage = new HashMap<>();
+    protected final Map<String, Resume> map = new HashMap<>();
 
     @Override
     public void clear() {
-        storage.clear();
+        map.clear();
     }
 
     @Override
     protected List<Resume> doGetAll() {
-        return new ArrayList<>(storage.values());
+        return new ArrayList<>(map.values());
     }
 
     @Override
     public int size() {
-        return storage.size();
+        return map.size();
     }
 
     @Override
-    protected void doDelete(Resume searchKey) {
-        storage.remove(searchKey);
+    protected void doDelete(Resume resume) {
+        map.remove(resume.getUuid());
     }
 
     @Override
-    protected Resume doGet(Resume searchKey) {
-        return storage.get(searchKey);
+    protected Resume doGet(Resume resume) {
+        return resume;
     }
 
     @Override
-    protected void doSave(Resume resume, Resume searchKey) {
-        storage.put(resume, resume);
+    protected void doSave(Resume r, Resume resume) {
+        map.put(r.getUuid(), r);
     }
 
     @Override
-    protected void doUpdate(Resume resume, Resume searchKey) {
-        storage.replace(searchKey, resume);
+    protected void doUpdate(Resume r, Resume resume) {
+        map.put(r.getUuid(), r);
     }
 
     @Override
     protected Resume findSearchKey(String uuid) {
-        return new Resume(uuid, "dummy");
+        return map.get(uuid);
     }
 
     @Override
-    protected boolean isExist(Resume searchKey) {
-        return storage.containsKey(searchKey);
+    protected boolean isExist(Resume resume) {
+        return resume != null;
     }
 }

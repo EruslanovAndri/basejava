@@ -1,7 +1,7 @@
 import com.urise.webapp.exception.NotExistStorageException;
 import com.urise.webapp.exception.StorageException;
 import com.urise.webapp.model.Resume;
-import com.urise.webapp.storage.MapResumeStorage;
+import com.urise.webapp.storage.MapUuidStorage;
 import com.urise.webapp.storage.Storage;
 
 import java.io.BufferedReader;
@@ -18,23 +18,23 @@ public class MainArray {
 //    private static final Storage ARRAY_STORAGE = new ArrayStorage();
 //        private static final Storage ARRAY_STORAGE = new SortedArrayStorage();
 //    private static final Storage ARRAY_STORAGE = new ListStorage();
-//    private static final Storage ARRAY_STORAGE = new MapUuidStorage();
-    private static final Storage ARRAY_STORAGE = new MapResumeStorage();
+    private static final Storage ARRAY_STORAGE = new MapUuidStorage();
+//    private static final Storage ARRAY_STORAGE = new MapResumeStorage();
 
     public static void main(String[] args) throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
         Resume resume;
         while (true) {
-            System.out.print("Введите одну из команд - (list | size | save uuid | delete uuid" +
-                    " | get uuid | update uuid | clear | exit): ");
+            System.out.print("Введите одну из команд - (list | size | save fullName | delete uuid" +
+                    " | get uuid | update uuid fullName | clear | exit): ");
             String[] params = reader.readLine().trim().toLowerCase().split(" ");
             if (params.length < 1 || params.length > 2) {
                 System.out.println("Неверная команда.");
                 continue;
             }
-            String uuid = null;
-            if (params.length == 2) {
-                uuid = params[1].intern();
+            String param = null;
+            if (params.length > 1) {
+                param = params[1].intern();
             }
             switch (params[0]) {
                 case "list":
@@ -44,9 +44,7 @@ public class MainArray {
                     System.out.println(ARRAY_STORAGE.size());
                     break;
                 case "save":
-                    System.out.print("Напишите имя: ");
-                    String fullName = reader.readLine().intern().trim();
-                    resume = new Resume(uuid, fullName);
+                    resume = new Resume(param, param);
                     try {
                         ARRAY_STORAGE.save(resume);
                         printAll();
@@ -56,7 +54,7 @@ public class MainArray {
                     break;
                 case "delete":
                     try {
-                        ARRAY_STORAGE.delete(uuid);
+                        ARRAY_STORAGE.delete(param);
                         printAll();
                     } catch (NotExistStorageException e) {
                         System.out.println(e.getMessage());
@@ -64,15 +62,13 @@ public class MainArray {
                     break;
                 case "get":
                     try {
-                        System.out.println(ARRAY_STORAGE.get(uuid));
+                        System.out.println(ARRAY_STORAGE.get(param));
                     } catch (NotExistStorageException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
                 case "update":
-                    System.out.print("Напишите новое имя: ");
-                    String newFullName = reader.readLine().intern().trim();
-                    resume = new Resume(uuid, newFullName);
+                    resume = new Resume(param, params[1]);
                     try {
                         ARRAY_STORAGE.update(resume);
                         printAll();

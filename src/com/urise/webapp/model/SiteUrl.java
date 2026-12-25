@@ -47,16 +47,13 @@ public class Organization {
     @Override
     public boolean equals(final Object object) {
         if (null == object || this.getClass() != object.getClass()) return false;
-
         final Organization that = (Organization) object;
         return Objects.equals(this.name, that.name) && Objects.equals(this.website, that.website);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hashCode(this.name);
-        result = 31 * result + Objects.hashCode(this.website);
-        return result;
+        return Objects.hash(this.name, this.website);
     }
 
     @Override

@@ -9,7 +9,7 @@ import com.urise.webapp.storage.Storage;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public abstract class AbstractStorageTest {
@@ -75,12 +75,9 @@ public abstract class AbstractStorageTest {
 
     @Test
     public void getAllSortedTest() {
-        List<Resume> resumes = new ArrayList<>();
-        assertEquals(3,storage.size());
-        resumes.add(RESUME_1);
-        resumes.add(RESUME_2);
-        resumes.add(RESUME_3);
-        assertEquals(resumes, storage.getAllSorted());
+        List<Resume> list = storage.getAllSorted();
+        assertEquals(3, storage.size());
+        assertEquals(list, Arrays.asList(RESUME_1, RESUME_2, RESUME_3));
     }
 
     @Test
@@ -103,7 +100,7 @@ public abstract class AbstractStorageTest {
 
     @Test
     public void updateTest() {
-        Resume resume = new Resume(UUID_1, NAME_1);
+        Resume resume = new Resume(UUID_1, "New name");
         storage.update(resume);
         assertSame(resume, storage.get(UUID_1));
     }

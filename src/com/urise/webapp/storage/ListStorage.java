@@ -7,47 +7,47 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 public class ListStorage extends AbstractStorage<Integer> {
-    protected final List<Resume> storage = new ArrayList<>();
+    protected final List<Resume> list = new ArrayList<>();
 
     @Override
     public void clear() {
-        storage.clear();
+        list.clear();
     }
 
     @Override
     protected List<Resume> doGetAll() {
-        return new ArrayList<>(storage);
+        return new ArrayList<>(list);
     }
 
     @Override
     public int size() {
-        return storage.size();
+        return list.size();
     }
 
     @Override
     protected void doDelete(Integer searchKey) {
-        storage.remove(searchKey.intValue());
+        list.remove(searchKey.intValue());
     }
 
     @Override
     protected Resume doGet(Integer searchKey) {
-        return storage.get(searchKey);
+        return list.get(searchKey);
     }
 
     @Override
     protected void doSave(Resume resume, Integer searchKey) {
-        storage.add(resume);
+        list.add(resume);
     }
 
     @Override
     protected void doUpdate(Resume resume, Integer searchKey) {
-        storage.set(searchKey, resume);
+        list.set(searchKey, resume);
     }
 
     @Override
     protected Integer findSearchKey(String uuid) {
-        return IntStream.range(0, storage.size())
-                .filter((i -> uuid.equals(storage.get(i).getUuid())))
+        return IntStream.range(0, list.size())
+                .filter((i -> uuid.equals(list.get(i).getUuid())))
                 .findFirst()
                 .orElse(-1);
     }
