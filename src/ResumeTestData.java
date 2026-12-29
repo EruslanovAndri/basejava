@@ -56,8 +56,8 @@ public class ResumeTestData {
         resume.addSection(SectionType.QUALIFICATIONS, List.of(qualifications));
 
         BackgroundSection javaOnlineProject = new BackgroundSection(
-                new SiteUrl("Java Online Projects", "javaops.ru"),
-                List.of(new BackgroundSection.Period(
+                new Organization("Java Online Projects", "javaops.ru"),
+                List.of(new BackgroundSection.Affiliation(
                         YearMonth.of(2013, 10),
                         null,
                         "Автор проекта.",
@@ -65,8 +65,8 @@ public class ResumeTestData {
         );
 
         BackgroundSection wrike = new BackgroundSection(
-                new SiteUrl("Wrike", "wrike.com"),
-                List.of(new BackgroundSection.Period(
+                new Organization("Wrike", "wrike.com"),
+                List.of(new BackgroundSection.Affiliation(
                         YearMonth.of(2014, 10),
                         YearMonth.of(2016, 01),
                         "Старший разработчик (backend)",
@@ -78,8 +78,8 @@ public class ResumeTestData {
         );
 
         BackgroundSection ritCenter = new BackgroundSection(
-                new SiteUrl("RIT Center", null),
-                List.of(new BackgroundSection.Period(
+                new Organization("RIT Center", null),
+                List.of(new BackgroundSection.Affiliation(
                         YearMonth.of(2012, 04),
                         YearMonth.of(2014, 10),
                         "Java архитектор",
@@ -103,8 +103,8 @@ public class ResumeTestData {
         resume.addSection(SectionType.EXPERIENCE, List.of(javaOnlineProject, wrike, ritCenter));
 
         BackgroundSection coursera = new BackgroundSection(
-                new SiteUrl("Coursera", "coursera.org"),
-                List.of(new BackgroundSection.Period(
+                new Organization("Coursera", "coursera.org"),
+                List.of(new BackgroundSection.Affiliation(
                         YearMonth.of(2013, 03),
                         YearMonth.of(2013, 05),
                         null,
@@ -113,8 +113,8 @@ public class ResumeTestData {
         );
 
         BackgroundSection luxoft = new BackgroundSection(
-                new SiteUrl("Luxoft", "luxoft-training.ru"),
-                List.of(new BackgroundSection.Period(
+                new Organization("Luxoft", "luxoft-training.ru"),
+                List.of(new BackgroundSection.Affiliation(
                         YearMonth.of(2011, 03),
                         YearMonth.of(2011, 04),
                         null,
@@ -125,15 +125,15 @@ public class ResumeTestData {
         );
 
         BackgroundSection ifmo = new BackgroundSection(
-                new SiteUrl("Санкт-Петербургский национальный исследовательский университет информационных" +
+                new Organization("Санкт-Петербургский национальный исследовательский университет информационных" +
                         " технологий, механики и оптики", "ifmo.ru"),
-                List.of(new BackgroundSection.Period(
+                List.of(new BackgroundSection.Affiliation(
                                 YearMonth.of(1993, 9),
                                 YearMonth.of(1996, 7),
                                 null,
                                 List.of("Аспирантура (программист С, С++)")
                         ),
-                        new BackgroundSection.Period(
+                        new BackgroundSection.Affiliation(
                         YearMonth.of(1987, 9),
                         YearMonth.of(1993, 7),
                         null,

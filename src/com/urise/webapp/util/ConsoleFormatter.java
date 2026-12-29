@@ -65,20 +65,20 @@ public class ConsoleFormatter {
     }
 
     private static String formatBackground(BackgroundSection section) {
-        SiteUrl siteUrl = section.getName();
+        Organization organization = section.getOrganization();
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(FIVE_TABS).append(hyperlink(siteUrl.getName(), siteUrl.getWebsite()));
+        stringBuilder.append(FIVE_TABS).append(hyperlink(organization.getName(), organization.getWebsite()));
 
-        for (BackgroundSection.Period period : section.getPeriods()) {
+        for (BackgroundSection.Affiliation affiliation : section.getAffiliations()) {
             stringBuilder.append(System.lineSeparator())
-                    .append(formatDate(period.getStartDate()))
+                    .append(formatDate(affiliation.getStartDate()))
                     .append(" - ")
-                    .append(formatDate(period.getEndDate()))
+                    .append(formatDate(affiliation.getEndDate()))
                     .append("\t")
-                    .append(period.getPosition())
+                    .append(affiliation.getPosition())
                     .append(System.lineSeparator());
 
-            for (String responsibility : period.getResponsibilities()) {
+            for (String responsibility : affiliation.getResponsibilities()) {
                 stringBuilder.append(FIVE_TABS).append(wrapText(responsibility, 80, section))
                         .append(System.lineSeparator());
             }
