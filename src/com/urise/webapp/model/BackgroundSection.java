@@ -5,47 +5,47 @@ import java.util.List;
 import java.util.Objects;
 
 public final class BackgroundSection implements Section {
-    private final SiteUrl name;
-    private final List<Period> periods;
+    private final Organization organization;
+    private final List<Affiliation> affiliations;
 
-    public BackgroundSection(SiteUrl name, List<Period> periods) {
-        this.name = name;
-        this.periods = periods;
+    public BackgroundSection(Organization name, List<Affiliation> affiliations) {
+        this.organization = name;
+        this.affiliations = affiliations;
     }
 
-    public SiteUrl getName() {
-        return this.name;
+    public Organization getOrganization() {
+        return this.organization;
     }
 
-    public List<Period> getPeriods() {
-        return periods;
+    public List<Affiliation> getAffiliations() {
+        return affiliations;
     }
 
     @Override
     public boolean equals(final Object o) {
         if (null == o || this.getClass() != o.getClass()) return false;
         final BackgroundSection that = (BackgroundSection) o;
-        return Objects.equals(this.name, that.name) && Objects.equals(this.periods, that.periods);
+        return Objects.equals(this.organization, that.organization) && Objects.equals(this.affiliations, that.affiliations);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.name, this.periods);
+        return Objects.hash(this.organization, this.affiliations);
     }
 
     @Override
     public String toString() {
-        return String.format("BackgroundSection (%s %s)", name, periods);
+        return String.format("BackgroundSection (%s %s)", organization, affiliations);
     }
 
-    public static class Period {
+    public static class Affiliation {
         private final YearMonth startDate;
         private final YearMonth endDate;
         private final String position;
         private final List<String> responsibilities;
 
-        public Period(final YearMonth startDate, final YearMonth endDate,
-                      final String position, final List<String> responsibilities) {
+        public Affiliation(final YearMonth startDate, final YearMonth endDate,
+                           final String position, final List<String> responsibilities) {
             this.startDate = startDate;
             this.endDate = endDate;
             this.position = position != null ? position : "";

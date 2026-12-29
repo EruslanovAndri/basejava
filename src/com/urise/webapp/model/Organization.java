@@ -2,14 +2,14 @@ package com.urise.webapp.model;
 
 import java.util.Objects;
 
-public class SiteUrl {
+public class Organization {
     private String name;
     private String website;
 
-    public SiteUrl() {
+    public Organization() {
     }
 
-    public SiteUrl(final String name, final String website) {
+    public Organization(final String name, final String website) {
         this.name = name;
         this.website = normalize(website);
     }
@@ -47,7 +47,7 @@ public class SiteUrl {
     @Override
     public boolean equals(final Object object) {
         if (null == object || this.getClass() != object.getClass()) return false;
-        final SiteUrl that = (SiteUrl) object;
+        final Organization that = (Organization) object;
         return Objects.equals(this.name, that.name) && Objects.equals(this.website, that.website);
     }
 
