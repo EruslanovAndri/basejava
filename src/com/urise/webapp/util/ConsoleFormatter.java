@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 public class ConsoleFormatter {
+    private static final String FIVE_TABS = "\t\t\t\t\t";
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MM/yyyy");
     private static final boolean HYPERLINK = Boolean.getBoolean("console.hyperlinks");
 
@@ -22,8 +23,12 @@ public class ConsoleFormatter {
         for (Map.Entry<SectionType, List<Section>> entry : resume.getSections().entrySet()) {
             stringBuilder.append(System.lineSeparator())
                     .append("===").append(entry.getKey().getTitle()).append("===")
-                    .append(System.lineSeparator())
-                    .append(format(entry.getKey(), entry.getValue().get(0)));
+                    .append(System.lineSeparator());
+            for (Section section : entry.getValue()) {
+                stringBuilder.append(format(entry.getKey(), section))
+                        .append(System.lineSeparator());
+            }
+
         }
         return stringBuilder.toString();
     }
@@ -54,29 +59,29 @@ public class ConsoleFormatter {
     public static String formatList(ListSection section) {
         StringBuilder stringBuilder = new StringBuilder();
         for (String item : section.getItems()) {
-            stringBuilder.append(" * ").append(wrapText(item, 80)).append(System.lineSeparator());
+            stringBuilder.append(" * ").append(wrapText(item, 80, section)).append(System.lineSeparator());
         }
         return stringBuilder.toString();
     }
 
     private static String formatBackground(BackgroundSection section) {
-        Organization organization = section.getOrganizationName();
+        SiteUrl siteUrl = section.getName();
         StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append(FIVE_TABS).append(hyperlink(siteUrl.getName(), siteUrl.getWebsite()));
 
-        stringBuilder.append("\t\t\t\t\t").append(hyperlink(organization.getName(),
-                        organization.getWebsite()))
-                .append(System.lineSeparator())
-                .append("\t\t\t\t\t").append(section.getPosition())
-                .append(System.lineSeparator())
-                .append(formatDate(section.getStartDate()))
-                .append(" - ")
-                .append(formatDate(section.getEndDate()))
-                .append(System.lineSeparator());
-
-        for (String responsibility : section.getResponsibilities()) {
-            stringBuilder.append("\t\t\t\t\t").append("* ")
-                    .append(responsibility)
+        for (BackgroundSection.Period period : section.getPeriods()) {
+            stringBuilder.append(System.lineSeparator())
+                    .append(formatDate(period.getStartDate()))
+                    .append(" - ")
+                    .append(formatDate(period.getEndDate()))
+                    .append("\t")
+                    .append(period.getPosition())
                     .append(System.lineSeparator());
+
+            for (String responsibility : period.getResponsibilities()) {
+                stringBuilder.append(FIVE_TABS).append(wrapText(responsibility, 80, section))
+                        .append(System.lineSeparator());
+            }
         }
         return stringBuilder.toString();
     }
@@ -118,7 +123,7 @@ public class ConsoleFormatter {
         }
     }
 
-    private static String wrapText(String text, int maxWidth) {
+    private static String wrapText(String text, int maxWidth, Section section) {
         if (text == null || text.isEmpty()) {
             return "";
         }
@@ -130,7 +135,12 @@ public class ConsoleFormatter {
 
         for (String word : words) {
             if (currentLineLength + word.length() > maxWidth && currentLineLength > 0) {
-                wrapper.append("\n").append("   ");
+                wrapper.append("\n");
+                if (section instanceof ListSection) {
+                    wrapper.append("   ");
+                } else if (section instanceof BackgroundSection) {
+                    wrapper.append(FIVE_TABS);
+                }
                 currentLineLength = 0;
             }
             if (currentLineLength > 0) {
