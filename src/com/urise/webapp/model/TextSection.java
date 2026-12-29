@@ -16,7 +16,6 @@ public class TextSection implements Section {
     @Override
     public boolean equals(final Object object) {
         if (null == object || this.getClass() != object.getClass()) return false;
-
         final TextSection that = (TextSection) object;
         return Objects.equals(this.content, that.content);
     }

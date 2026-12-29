@@ -1,11 +1,16 @@
 package com.urise.webapp.model;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Initial resume class.
  */
-public class Resume {
+public class Resume implements Comparable<Resume> {
     // Unique identifier
     private final String uuid;
     private final String fullName;
@@ -59,7 +64,7 @@ public class Resume {
         sections.computeIfAbsent(type, k -> new ArrayList<>()).addAll(newSection);
     }
 
-    public void updateContact(ContactType type,String contact) {
+    public void updateContact(ContactType type, String contact) {
         contacts.put(type, contact);
     }
 
@@ -68,24 +73,27 @@ public class Resume {
     }
 
     @Override
-    public boolean equals(final Object object) {
-        if (null == object || this.getClass() != object.getClass()) return false;
-
-        final Resume resume = (Resume) object;
-        return Objects.equals(this.uuid, resume.uuid) && Objects.equals(this.fullName, resume.fullName) && Objects.equals(this.contacts, resume.contacts) && Objects.equals(this.sections, resume.sections);
+    public boolean equals(final Object o) {
+        if (null == o || this.getClass() != o.getClass()) return false;
+        final Resume resume = (Resume) o;
+        return Objects.equals(this.uuid, resume.uuid) && Objects.equals(this.fullName, resume.fullName) &&
+                Objects.equals(this.contacts, resume.contacts) &&
+                Objects.equals(this.sections, resume.sections);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hashCode(this.uuid);
-        result = 31 * result + Objects.hashCode(this.fullName);
-        result = 31 * result + Objects.hashCode(this.contacts);
-        result = 31 * result + Objects.hashCode(this.sections);
-        return result;
+        return Objects.hash(this.uuid, this.fullName, this.contacts, this.sections);
     }
 
     @Override
     public String toString() {
         return "UUID: " + uuid + " " + "Name: " + fullName;
+    }
+
+    @Override
+    public int compareTo(Resume o) {
+        int cmp = fullName.compareTo(o.fullName);
+        return cmp != 0 ? cmp : uuid.compareTo(o.uuid);
     }
 }
