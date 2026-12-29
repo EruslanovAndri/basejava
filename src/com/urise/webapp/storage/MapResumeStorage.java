@@ -1,8 +1,10 @@
 package com.urise.webapp.storage;
 
 import com.urise.webapp.model.Resume;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class MapResumeStorage extends AbstractStorage<Resume> {
     protected final Map<String, Resume> map = new HashMap<>();
