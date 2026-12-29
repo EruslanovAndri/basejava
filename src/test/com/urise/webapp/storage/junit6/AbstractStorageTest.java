@@ -26,7 +26,6 @@ public abstract class AbstractStorageTest {
     private static final String NAME_3 = "NAME_3";
     private static final String NAME_4 = "NAME_4";
 
-
     private static final Resume RESUME_1 = new Resume(UUID_1, NAME_1);
     private static final Resume RESUME_2 = new Resume(UUID_2, NAME_2);
     private static final Resume RESUME_3 = new Resume(UUID_3, NAME_3);
@@ -77,7 +76,7 @@ public abstract class AbstractStorageTest {
     @Test
     public void getAllSortedTest() {
         List<Resume> resumes = new ArrayList<>();
-        assertEquals(3,storage.size());
+        assertEquals(3, storage.size());
         resumes.add(RESUME_1);
         resumes.add(RESUME_2);
         resumes.add(RESUME_3);
