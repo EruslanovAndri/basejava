@@ -1,6 +1,5 @@
 import com.urise.webapp.model.*;
 import com.urise.webapp.util.ConsoleFormatter;
-
 import java.time.YearMonth;
 import java.util.List;
 
@@ -25,19 +24,25 @@ public class ResumeTestData {
 
         ListSection achievements = new ListSection(
                 List.of("Организация команды и успешная реализация Java проектов для сторонних заказчиков:" +
-                        "приложения автопарк на стеке Spring Cloud/микросервисы, система мониторинга показателей" +
-                        "спортсменов на Spring Boot, участие в проекте МЭШ на Play-2, многомодульный Spring Boot +" +
-                        "Vaadin проект для комплексных DIY смет",
-                        "С 2013 года: разработка проектов \"Разработка Web приложения\",\"Java Enterprise\"," +
-                                "\"Многомодульный maven. Многопоточность. XML (JAXB/StAX). Веб сервисы (JAX-RS/SOAP)." +
-                                "Удаленное взаимодействие (JMS/AKKA)\". Организация онлайн стажировок и ведение" +
-                                "проектов. Более 3500 выпускников.",
-                        "Реализация двухфакторной аутентификации для онлайн платформы управления проектами Wrike." +
-                                "Интеграция с Twilio, DuoSecurity, Google Authenticator, Jira, Zendesk.",
+                                "приложения автопарк на стеке Spring Cloud/микросервисы," +
+                                "система мониторинга показателей спортсменов на Spring Boot," +
+                                "участие в проекте МЭШ на Play-2," +
+                                "многомодульный Spring Boot + Vaadin проект для комплексных DIY смет.",
+                        "С 2013 года: разработка проектов " +
+                                "\"Разработка Web приложения\"," +
+                                "\"Java Enterprise\"," +
+                                "\"Многомодульный maven. Многопоточность. XML (JAXB/StAX)." +
+                                "Веб сервисы (JAX-RS/SOAP). Удаленное взаимодействие (JMS/AKKA). " +
+                                "Организация онлайн стажировок и ведение проектов. Более 3500 выпускников.",
+                        "Реализация двухфакторной аутентификации для" +
+                                "онлайн платформы управления проектами Wrike." +
+                                "Интеграция с Twilio, DuoSecurity," +
+                                "Google Authenticator, Jira, Zendesk.",
                         "Налаживание процесса разработки и непрерывной интеграции ERP системы River BPM." +
-                                "Интеграция с 1С, Bonita BPM, CMIS, LDAP. Разработка приложения управления окружением" +
-                                "на стеке: Scala/Play/Anorm/JQuery. Разработка SSO аутентификации и авторизации" +
-                                "различных ERP модулей, интеграция CIFS/SMB java сервера."));
+                                "Интеграция с 1С, Bonita BPM, CMIS, LDAP. Разработка приложения управления " +
+                                "окружением на стеке: Scala/Play/Anorm/JQuery." +
+                                "Разработка SSO аутентификации и" +
+                                "авторизации различных ERP модулей, интеграция CIFS/SMB java сервера."));
 
         resume.addSection(SectionType.ACHIEVEMENTS, List.of(achievements));
 
@@ -50,42 +55,92 @@ public class ResumeTestData {
 
         resume.addSection(SectionType.QUALIFICATIONS, List.of(qualifications));
 
-        BackgroundSection experience1 = new BackgroundSection(
-                YearMonth.of(2013, 10), null,
-                new Organization("Java Online Projects", "javaops.ru"), "Автор проекта",
-                List.of("Создание, организация и проведение Java онлайн проектов и стажировок."));
-
-        BackgroundSection experience2 = new BackgroundSection(
-                YearMonth.of(2014, 10), YearMonth.of(2016, 01),
-                new Organization("Wrike", "wrike.com"), "Старший разработчик (backend)",
-                List.of("Проектирование и разработка онлайн платформы управления проектами Wrike (Java 8 API, Maven, Spring, MyBatis, Guava, Vaadin, PostgreSQL, Redis). Двухфакторная аутентификация, авторизация по OAuth1, OAuth2, JWT SSO."));
-
-
-        BackgroundSection experience3 = new BackgroundSection(
-                YearMonth.of(2012,04), YearMonth.of(2014,10),
-                new Organization("RIT Center", null), "Java архитектор",
-                List.of("Организация процесса разработки системы ERP для разных окружений: релизная политика," +
-                        "версионирование, ведение CI (Jenkins), миграция базы (кастомизация Flyway), конфигурирование" +
-                        "системы (pgBoucer, Nginx), AAA via SSO. Архитектура БД и серверной части системы. Разработка" +
-                        "интергационных сервисов: CMIS, BPMN2, 1C (WebServices), сервисов общего назначения" +
-                        "(почта, экспорт в pdf, doc, html). Интеграция Alfresco JLAN для online редактирование из" +
-                        "браузера документов MS Office. Maven + plugin development, Ant, Apache Commons," +
-                        "Spring security, Spring MVC, Tomcat,WSO2, xcmis, OpenCmis, Bonita, Python scripting," +
-                        "Unix shell remote scripting via ssh tunnels, PL/Python")
+        BackgroundSection javaOnlineProject = new BackgroundSection(
+                new SiteUrl("Java Online Projects", "javaops.ru"),
+                List.of(new BackgroundSection.Period(
+                        YearMonth.of(2013, 10),
+                        null,
+                        "Автор проекта.",
+                        List.of("Создание, организация и проведение Java онлайн проектов и стажировок.")))
         );
 
-        resume.addSection(SectionType.EXPERIENCE, List.of(experience1));
-        resume.addSection(SectionType.EXPERIENCE, List.of(experience2));
-        resume.addSection(SectionType.EXPERIENCE, List.of(experience3));
-
-        BackgroundSection education1 = new BackgroundSection(
-                YearMonth.of(2013,03),YearMonth.of(2013,05),
-                new Organization("Coursera","coursera.org"), null,
-                List.of("'Functional Programming Principles in Scala' by Martin Odersky")
+        BackgroundSection wrike = new BackgroundSection(
+                new SiteUrl("Wrike", "wrike.com"),
+                List.of(new BackgroundSection.Period(
+                        YearMonth.of(2014, 10),
+                        YearMonth.of(2016, 01),
+                        "Старший разработчик (backend)",
+                        List.of("Проектирование и разработка онлайн платформы управления проектами Wrike" +
+                                        "(Java 8 API, Maven, Spring, MyBatis," +
+                                        " Guava, Vaadin, PostgreSQL, Redis). ",
+                                "Двухфакторная аутентификация, авторизация по OAuth1, OAuth2, JWT SSO.")
+                ))
         );
 
-        resume.addSection(SectionType.EDUCATION, List.of(education1));
+        BackgroundSection ritCenter = new BackgroundSection(
+                new SiteUrl("RIT Center", null),
+                List.of(new BackgroundSection.Period(
+                        YearMonth.of(2012, 04),
+                        YearMonth.of(2014, 10),
+                        "Java архитектор",
+                        List.of("Организация процесса разработки системы ERP для разных окружений:" +
+                                        "релизная политика, версионирование, ведение CI (Jenkins)," +
+                                        "миграция базы (кастомизация Flyway), конфигурирование системы" +
+                                        "(pgBoucer, Nginx), AAA via SSO.",
+                                "Архитектура БД и серверной части системы.",
+                                "Разработка интеграционных сервисов: CMIS, BPMN2, 1C (WebServices)," +
+                                        "сервисов общего назначения (почта, экспорт в pdf, doc, html).",
+                                "Интеграция Alfresco JLAN для online редактирование из браузера" +
+                                        "документов MS Office.",
+                                "Maven + plugin development, Ant, Apache Commons," +
+                                        "Spring security, Spring MVC," +
+                                        "Tomcat,WSO2, xcmis, OpenCmis, Bonita, " +
+                                        "Python scripting, Unix shell remote" +
+                                        "scripting via ssh tunnels, PL/Python.")
+                ))
+        );
 
+        resume.addSection(SectionType.EXPERIENCE, List.of(javaOnlineProject, wrike, ritCenter));
+
+        BackgroundSection coursera = new BackgroundSection(
+                new SiteUrl("Coursera", "coursera.org"),
+                List.of(new BackgroundSection.Period(
+                        YearMonth.of(2013, 03),
+                        YearMonth.of(2013, 05),
+                        null,
+                        List.of("Functional Programming Principles in Scala' by Martin Odersky")
+                ))
+        );
+
+        BackgroundSection luxoft = new BackgroundSection(
+                new SiteUrl("Luxoft", "luxoft-training.ru"),
+                List.of(new BackgroundSection.Period(
+                        YearMonth.of(2011, 03),
+                        YearMonth.of(2011, 04),
+                        null,
+                        List.of("Курс Объектно-ориентированный анализ ИС.",
+                                "Концептуальное моделирование на UML."
+                        )
+                ))
+        );
+
+        BackgroundSection ifmo = new BackgroundSection(
+                new SiteUrl("Санкт-Петербургский национальный исследовательский университет информационных" +
+                        " технологий, механики и оптики", "ifmo.ru"),
+                List.of(new BackgroundSection.Period(
+                                YearMonth.of(1993, 9),
+                                YearMonth.of(1996, 7),
+                                null,
+                                List.of("Аспирантура (программист С, С++)")
+                        ),
+                        new BackgroundSection.Period(
+                        YearMonth.of(1987, 9),
+                        YearMonth.of(1993, 7),
+                        null,
+                        List.of("Инженер (программист Fortran, C)")))
+        );
+
+        resume.addSection(SectionType.EDUCATION, List.of(coursera, luxoft, ifmo));
         System.out.println(ConsoleFormatter.format(resume));
     }
 }
